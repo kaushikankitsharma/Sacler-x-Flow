@@ -29,30 +29,28 @@ export function makeDoseId(medicineId, dateString, time) {
 export function tick(state, currentTime) {
   let newState = JSON.parse(JSON.stringify(state));
   const todayStart = startOfDay(currentTime);
-  const yesterdayStart = todayStart - 24 * 60 * MINUTE;
 
-  // 1. Create doses for yesterday and today
+  // 1. Create doses for today only. (Creating yesterday's doses too would
+  // fire a stale "missed yesterday" alert the first time the app opens.)
   for (const med of newState.medicines) {
-    for (const dayStart of [yesterdayStart, todayStart]) {
-      const dueAt = timeToMs(med.time, dayStart);
-      const ds = dateStr(dayStart);
-      const doseId = makeDoseId(med.id, ds, med.time);
+    const dueAt = timeToMs(med.time, todayStart);
+    const ds = dateStr(todayStart);
+    const doseId = makeDoseId(med.id, ds, med.time);
 
-      if (dueAt < med.createdAt) continue;
-      if (dueAt > currentTime) continue;
-      if (newState.doses.find(d => d.id === doseId)) continue;
+    if (dueAt < med.createdAt) continue;
+    if (dueAt > currentTime) continue;
+    if (newState.doses.find((d) => d.id === doseId)) continue;
 
-      newState.doses.push({
-        id: doseId,
-        medicineId: med.id,
-        dueAt,
-        status: 'DUE',
-        nextRemindAt: dueAt,
-        snoozed: false,
-        respondedAt: null,
-        source: null,
-      });
-    }
+    newState.doses.push({
+      id: doseId,
+      medicineId: med.id,
+      dueAt,
+      status: 'DUE',
+      nextRemindAt: dueAt,
+      snoozed: false,
+      respondedAt: null,
+      source: null,
+    });
   }
 
   // 2. Mark overdue doses as MISSED (30 min past due)

@@ -13,7 +13,7 @@ export default function DemoBar({ onFastForward, onNextDose, onNoise, onReset, d
         aria-expanded={open}
       >
         <span className="demo-label">Demo</span>
-        {demoTime && <span className="demo-clock">🕐 {demoTime}</span>}
+        {demoTime && <span className="demo-clock">{demoTime}</span>}
         <span className="demo-chevron">{open ? '▾' : '▴'}</span>
       </button>
       {open && (

@@ -13,7 +13,7 @@ export default function AlertCard({ alert, medicine, onTaken }) {
         )}
         {alert.type === 'EMERGENCY' && (
           <>
-            <a href="tel:112" className="btn btn-red">📞 112</a>
+            <a href="tel:112" className="btn btn-red">112 पर फ़ोन</a>
           </>
         )}
       </div>

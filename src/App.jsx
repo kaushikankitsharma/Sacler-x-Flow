@@ -13,7 +13,14 @@ function getRoute() {
 }
 
 export default function App() {
-  const [state, setState] = useState(() => loadState());
+  // Tick once on load so today's doses exist from the first render
+  // (otherwise the dose list is empty until the 2-second interval fires).
+  const [state, setState] = useState(() => {
+    const loaded = loadState();
+    const ticked = tick(loaded, now());
+    saveState(ticked);
+    return ticked;
+  });
   const [route, setRoute] = useState(getRoute);
   const [currentTime, setCurrentTime] = useState(now);
   const intervalRef = useRef(null);
@@ -116,10 +123,10 @@ export default function App() {
     <div className="app-container">
       <nav className="nav-bar">
         <a href="#/patient" className={route === 'patient' ? 'nav-active' : ''}>
-          🧓 मरीज़
+          मरीज़
         </a>
         <a href="#/family" className={route === 'family' ? 'nav-active' : ''}>
-          👨‍👩‍👧 परिवार
+          परिवार
         </a>
       </nav>
       {route === 'patient' ? (

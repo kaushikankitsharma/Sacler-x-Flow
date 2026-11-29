@@ -359,7 +359,8 @@ export default function PatientView({ state, onStateChange, currentTime, onFastF
     return (
       <div className="patient-view">
         <div className="start-screen">
-          <h1>दवाई बोलती है 💊</h1>
+          <h1>दवाई बोलती है</h1>
+          <p className="start-sub">बोलकर दवाई याद दिलाए — हिंदी में</p>
           <p className="disclaimer">{lines.disclaimer}</p>
           <button className="btn btn-start" onClick={handleStart}>
             शुरू करें
@@ -378,7 +379,7 @@ export default function PatientView({ state, onStateChange, currentTime, onFastF
 
   return (
     <div className="patient-view">
-      <h2 className="greeting">🙏 नमस्ते, {state.patientName}</h2>
+      <h2 className="greeting">नमस्ते, {state.patientName}</h2>
       <p className="disclaimer-small">{lines.disclaimer}</p>
 
       {!hindiVoiceOk && (
@@ -391,11 +392,11 @@ export default function PatientView({ state, onStateChange, currentTime, onFastF
           <div className="alert-actions">
             {state.patientPhone && (
               <a href={`tel:${state.patientPhone}`} className="btn btn-huge btn-red">
-                📞 परिवार को फ़ोन
+                परिवार को फ़ोन
               </a>
             )}
             <a href="tel:112" className="btn btn-huge btn-red">
-              🚨 112 पर फ़ोन
+              112 पर फ़ोन
             </a>
           </div>
         </div>
@@ -433,7 +434,7 @@ export default function PatientView({ state, onStateChange, currentTime, onFastF
             ✗ नहीं ली
           </button>
           <button className="btn btn-action btn-later" onClick={handleButtonLater}>
-            ⏰ बाद में
+            बाद में
           </button>
         </div>
       )}

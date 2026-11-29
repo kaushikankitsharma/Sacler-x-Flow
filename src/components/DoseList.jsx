@@ -2,7 +2,7 @@
 import React from 'react';
 
 const STATUS_LABELS = {
-  DUE: '⏳ बाकी',
+  DUE: 'बाकी',
   TAKEN: '✓ ली गई',
   MISSED: '✗ नहीं ली',
   TAKEN_LATE: '✓ बाद में ली',

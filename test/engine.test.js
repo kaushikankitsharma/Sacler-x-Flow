@@ -178,4 +178,19 @@ describe('engine', () => {
       expect(dueReminders(s, t)).toHaveLength(0);
     }
   });
+
+  it('creates only today dose - no stale yesterday dose or alert on first open', () => {
+    const state = makeState([med]);
+    const now = todayAt(9, 0);
+    const s = tick(state, now);
+    // Only today's 08:00 dose exists
+    expect(s.doses.length).toBe(1);
+    expect(s.doses[0].dueAt).toBe(todayAt(8, 0));
+    // Yesterday's date must not appear in any dose id
+    const yesterday = new Date(todayAt(0, 0) - 24 * 60 * 60 * 1000);
+    const yStr = `${yesterday.getFullYear()}-${String(yesterday.getMonth() + 1).padStart(2, '0')}-${String(yesterday.getDate()).padStart(2, '0')}`;
+    expect(s.doses.some((d) => d.id.includes(yStr))).toBe(false);
+    // Only one alert (for today's dose), not a second stale one
+    expect(s.alerts.length).toBe(1);
+  });
 });
