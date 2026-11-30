@@ -1,22 +1,10 @@
 {
   "name": "dawai-bolti-hai",
-  "version": "1.0.0",
+  "version": "1.6.0",
   "private": true,
-  "type": "module",
   "scripts": {
-    "dev": "vite",
-    "build": "vite build",
-    "preview": "vite preview",
-    "test": "vitest run"
-  },
-  "dependencies": {
-    "react": "^18.3.1",
-    "react-dom": "^18.3.1"
-  },
-  "devDependencies": {
-    "@vitejs/plugin-react": "^4.3.4",
-    "jsdom": "^31.0.1",
-    "vite": "^6.0.0",
-    "vitest": "^2.1.0"
+    "dev": "python3 -m http.server 3000",
+    "build": "rm -rf dist && mkdir dist && cp index.html app.css app.js ai-listener.js nlu.js dist/",
+    "test": "node --check app.js && node --check ai-listener.js && node --check nlu.js && node --test test/nlu.test.js"
   }
 }
