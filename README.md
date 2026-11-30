@@ -36,6 +36,22 @@ python3 -m http.server 3000
 
 Then open http://localhost:3000
 
+## Run with Docker
+
+One command — no keys, nothing to configure:
+
+```
+docker compose up --build
+```
+
+Then open http://localhost:3000
+
+Or without Compose:
+
+```
+docker build -t dawai-bolti-hai . && docker run -p 3000:80 dawai-bolti-hai
+```
+
 ## Deploy
 
 Drag the `dist/` folder to Vercel Drop (or any static host). No build step needed.
@@ -48,6 +64,8 @@ app.js            App logic: questions, answers, family portal, mic lifecycle
 nlu.js            Hindi answer understanding (Devanagari + Roman)
 ai-listener.js    Kokoro-82M voice + Whisper fallback listener
 app.css           Minimal, professional UI
+Dockerfile        One-command start (nginx, serves dist/)
+docker-compose.yml  docker compose up --build → http://localhost:3000
 test/             NLU tests (100 cases)
 dist/             Ready-to-deploy copy
 ```
